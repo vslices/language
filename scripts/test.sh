@@ -10,7 +10,7 @@ lean -o "$build/Fixtures.olean" Fixtures.lean
 lean --run src/Transpile.lean "$build/csharp/Generated.cs" Fixtures \
   Fixture.constant Fixture.huge Fixture.identity Fixture.successor \
   Fixture.add Fixture.sub Fixture.mul Fixture.div Fixture.mod \
-  Fixture.explicitAdd Fixture.composed Fixture.local
+  Fixture.explicitAdd Fixture.composed Fixture.letExample
 lean --run tests/Oracle.lean "$build/expected.tsv"
 cp tests/csharp/OracleCheck.csproj tests/csharp/Program.cs "$build/csharp/"
 dotnet run --project "$build/csharp/OracleCheck.csproj" -- "$build/expected.tsv"

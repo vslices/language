@@ -14,7 +14,7 @@ def explicitAdd (a b : Nat) : Nat := Nat.add a b
 def composed (a b : Nat) : Nat :=
   sub (add a (mul b b)) constant
 
-def local (a b : Nat) : Nat :=
+def letExample (a b : Nat) : Nat :=
   let s := a + b
   let t := s * s
   t - a
@@ -23,9 +23,7 @@ def local (a b : Nat) : Nat :=
 def unsupportedType (b : Bool) : Bool := b
 def unsupportedBranch (n : Nat) : Nat := if n = 0 then 1 else n
 
-section
-local instance : HAdd Nat Nat Nat := ⟨fun a b => a * b⟩
-def customAddition (a b : Nat) : Nat := a + b
-end
+def exoticAdd : HAdd Nat Nat Nat := ⟨Nat.mul⟩
+def customAddition (a b : Nat) : Nat := @HAdd.hAdd Nat Nat Nat exoticAdd a b
 
 end Fixture

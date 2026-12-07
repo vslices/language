@@ -25,4 +25,4 @@ def main (args : List String) : IO Unit := do
       emit h "Fixture.mod" [a,b] (Fixture.mod a b)
       emit h "Fixture.explicitAdd" [a,b] (Fixture.explicitAdd a b)
       emit h "Fixture.composed" [a,b] (Fixture.composed a b)
-      emit h "Fixture.local" [a,b] (Fixture.local a b)
+      emit h "Fixture.letExample" [a,b] (Fixture.letExample a b)

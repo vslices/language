@@ -33,4 +33,5 @@ jobs:
             .build/csharp/Generated.cs
             .build/expected.tsv
             .build/rejection.log
+          include-hidden-files: true
           if-no-files-found: ignore
