@@ -9,7 +9,7 @@ lean --root=src -o "$build/BoundsCore.olean" src/BoundsCore.lean
 lean -o "$build/IntegratedFixture.olean" IntegratedFixture.lean
 types=(IntegratedFixture.Percentage IntegratedFixture.Month IntegratedFixture.ByteIndex)
 lean --run src/Integrated.lean "$build/integrated/Generated.cs" IntegratedFixture \
-  "${types[@]}" -- \
+  "${types[@]}" :: \
   IntegratedFixture.remaining IntegratedFixture.percentValue IntegratedFixture.identityPercent \
   IntegratedFixture.difference IntegratedFixture.wideIntermediate IntegratedFixture.compose \
   IntegratedFixture.throughLet IntegratedFixture.monthOffset IntegratedFixture.nextMonth \
@@ -24,7 +24,7 @@ expect_rejection() {
   local diagnostic="$2"
   rm -f "$build/integrated-rejected.cs"
   if lean --run src/Integrated.lean "$build/integrated-rejected.cs" IntegratedFixture \
-      "${types[@]}" IntegratedFixture.Twin -- "$declaration" > "$build/integrated-rejection-$declaration.log" 2>&1; then
+      "${types[@]}" IntegratedFixture.Twin :: "$declaration" > "$build/integrated-rejection-$declaration.log" 2>&1; then
     echo "Unexpected success: $declaration" >&2
     exit 1
   fi

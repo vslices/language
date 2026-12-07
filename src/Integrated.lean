@@ -258,10 +258,10 @@ private def generate (env : Environment) (typeNames functionNames : List Name) :
 
 def run (args : List String) : IO Unit := do
   let output :: moduleName :: rest := args
-    | throw (IO.userError "usage: Integrated.lean OUTPUT.cs MODULE TYPES... -- FUNCTIONS...")
-  let types := rest.takeWhile (· != "--")
+    | throw (IO.userError "usage: Integrated.lean OUTPUT.cs MODULE TYPES... :: FUNCTIONS...")
+  let types := rest.takeWhile (· != "::")
   let functions := (rest.drop types.length).drop 1
-  if types.isEmpty || functions.isEmpty then throw (IO.userError "expected types and functions separated by --")
+  if types.isEmpty || functions.isEmpty then throw (IO.userError "expected types and functions separated by ::")
   let mod ← fromExcept (parseName moduleName)
   let typeNames ← fromExcept (types.mapM parseName)
   let functionNames ← fromExcept (functions.mapM parseName)
