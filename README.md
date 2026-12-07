@@ -73,12 +73,15 @@ The relationship with existing VSIR, Tooling, Ruleset and Framework mechanisms r
 
 ## Status
 
-Experimental — two fragments have demonstrated differential correspondence in the [successful combined CI run](https://github.com/vslices/language/actions/runs/47946777426) (tested commit 10f65fe):
+Experimental — three fragments have demonstrated differential correspondence in the [successful combined CI run](https://github.com/vslices/language/actions/runs/47948261532) (tested commit 097ad5e):
 
 - Natural-number functions: 2,348 behavior comparisons, two API boundary checks, five negative controls.
 - Semantic intervals: 3,487 membership/representation comparisons, 11 negative integer boundary checks, four negative controls.
+- Functions over bounded types: 12,164 integrated behavior/representation comparisons, nine invalid input checks, four negative controls.
 
-Both experiments use ordinary Lean source and consume elaborated declarations through Expr and Environment. Neither introduces VSIR syntax. General feasibility and semantic conservation remain open; these are experimental fragments, not a production-ready language or transpiler.
+Combined: 17,999 comparisons and 35 additional controls passed.
+
+All three experiments use ordinary Lean source and consume elaborated declarations through Expr and Environment. Neither introduces VSIR syntax. General feasibility and semantic conservation remain open; these are experimental fragments, not a production-ready language or transpiler.
 
 ## Reproduce the experiments
 
@@ -90,7 +93,7 @@ bash scripts/test-bounds.sh
 bash scripts/test-integrated.sh
 ```
 
-The GitHub Actions workflow also builds and publishes experimental evidence. See [Experiment 001 — Natural-number functions](experiments/001-natural-functions.md) , [Experiment 002 — Semantic intervals](experiments/002-semantic-intervals.md) and [Experiment 003 — Functions over bounded types](experiments/003-bounded-functions.md).
+The GitHub Actions workflow also builds and publishes experimental evidence. See [Experiment 001 — Natural-number functions](experiments/001-natural-functions.md), [Experiment 002 — Semantic intervals](experiments/002-semantic-intervals.md) and [Experiment 003 — Functions over bounded types](experiments/003-bounded-functions.md).
 
 ## References
 

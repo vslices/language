@@ -22,4 +22,20 @@ Negative controls cover unsupported branching, arbitrary axioms, sorryAx and def
 
 No general dependent function types, arbitrary predicates, recursion, proof search, conditionals, inferred dependencies or arbitrary definitional-equality conversions. Receiver types and constructor parameters must match the admitted fragment. No VSIR-specific syntax, no Lean fork.
 
-Status: candidate until CI verifies the integration and regression suites.
+## Observed result — 2026-12-07
+
+The combined [CI run 47948261532](https://github.com/vslices/language/actions/runs/47948261532) completed successfully at [commit 097ad5e](https://github.com/vslices/language/commit/097ad5e7c1479d554c55392a231a8db83d5dabf8).
+
+- 12,164 integrated behavior/representation comparisons passed across 14 functions, including all 10,201 pairs of percentage values for subtraction.
+- Nine invalid input checks passed.
+- All four negative controls were rejected without producing C#: unsupported branching, an arbitrary axiom, sorryAx, and an implicit conversion between named, definitionally equal aliases.
+- All previous regression suites passed (5,835 additional comparisons and 22 additional controls).
+- The [run artifact](https://github.com/vslices/language/actions/runs/47948261532/artifacts/16117622030) contains the generated source, Lean oracles and rejection diagnostics.
+
+The initial CI attempt exposed a reserved Lean identifier (prefix); the second exposed a command-line separator consumed by lean --run. Both were corrected before the successful run. The deliberate sorry fixture produces an expected Lean warning and is rejected by the transpiler.
+
+The nominal wrapper policy is a target policy, not a claim that Lean's definitionally equal aliases are intrinsically distinct. Arithmetic stays in BigInteger even when the stored representation is smaller. Proof dependencies are checked against an explicit allowlist; the generated factories retain runtime validation. Differential evidence does not establish universal correctness.
+
+## Next question
+
+Can native Lean conditionals and case distinctions on bounded values be lowered without losing evaluation semantics or proof obligations? A useful next fragment would admit decidable comparisons, lazy branches and proof-independent computations, followed by proof-aware dependent branches where justified by actual examples. Keep general recursion, polymorphism and VSIR-specific syntax outside this next fragment until there is evidence to extend it.
