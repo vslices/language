@@ -24,6 +24,8 @@ jobs:
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
       - name: Generate, compile, and compare
         run: bash scripts/test.sh
+      - name: Query bounds and verify representation
+        run: bash scripts/test-bounds.sh
       - name: Preserve experimental evidence
         if: always()
         uses: actions/upload-artifact@v4
@@ -33,5 +35,8 @@ jobs:
             .build/csharp/Generated.cs
             .build/expected.tsv
             .build/rejection-*.log
+            .build/bounds/Generated.cs
+            .build/bounds-expected.tsv
+            .build/bounds-rejection-*.log
           include-hidden-files: true
           if-no-files-found: ignore

@@ -73,7 +73,18 @@ The relationship with existing VSIR, Tooling, Ruleset and Framework mechanisms r
 
 ## Status
 
-Experimental — feasibility has not yet been established. This repository begins with a research objective, not a production-ready language or transpiler.
+Experimental — the first admitted fragment has demonstrated differential correspondence (2,348 comparisons; see the [CI run](https://github.com/vslices/language/actions/runs/47946449465)). General feasibility and semantic conservation are still open. This is not a production-ready language or transpiler.
+
+## Reproduce the experiments
+
+With Elan/Lean 4.19.0 and .NET 10 installed, run:
+
+```sh
+bash scripts/test.sh
+bash scripts/test-bounds.sh
+```
+
+The GitHub Actions workflow also builds and publishes experimental evidence. See [Experiment 001 — Natural-number functions](experiments/001-natural-functions.md) and [Experiment 002 — Semantic intervals](experiments/002-semantic-intervals.md).
 
 ## References
 
