@@ -26,6 +26,8 @@ jobs:
         run: bash scripts/test.sh
       - name: Query bounds and verify representation
         run: bash scripts/test-bounds.sh
+      - name: Integrate bounded types and functions
+        run: bash scripts/test-integrated.sh
       - name: Preserve experimental evidence
         if: always()
         uses: actions/upload-artifact@v4
@@ -38,5 +40,8 @@ jobs:
             .build/bounds/Generated.cs
             .build/bounds-expected.tsv
             .build/bounds-rejection-*.log
+            .build/integrated/Generated.cs
+            .build/integrated-expected.tsv
+            .build/integrated-rejection-*.log
           include-hidden-files: true
           if-no-files-found: ignore

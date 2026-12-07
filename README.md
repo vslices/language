@@ -87,9 +87,10 @@ With Elan/Lean 4.19.0 and .NET 10 installed, run:
 ```sh
 bash scripts/test.sh
 bash scripts/test-bounds.sh
+bash scripts/test-integrated.sh
 ```
 
-The GitHub Actions workflow also builds and publishes experimental evidence. See [Experiment 001 — Natural-number functions](experiments/001-natural-functions.md) and [Experiment 002 — Semantic intervals](experiments/002-semantic-intervals.md).
+The GitHub Actions workflow also builds and publishes experimental evidence. See [Experiment 001 — Natural-number functions](experiments/001-natural-functions.md) , [Experiment 002 — Semantic intervals](experiments/002-semantic-intervals.md) and [Experiment 003 — Functions over bounded types](experiments/003-bounded-functions.md).
 
 ## References
 

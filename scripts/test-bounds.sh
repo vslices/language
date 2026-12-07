@@ -4,6 +4,7 @@ cd "$(dirname "$0")/.."
 build="$PWD/.build"
 mkdir -p "$build/bounds"
 export LEAN_PATH="$build"
+lean --root=src -o "$build/BoundsCore.olean" src/BoundsCore.lean
 lean -o "$build/BoundsFixture.olean" BoundsFixture.lean
 lean --run src/Bounds.lean "$build/bounds/Generated.cs" BoundsFixture \
   BoundsFixture.Month BoundsFixture.Percentage BoundsFixture.Port \

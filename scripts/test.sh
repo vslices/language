@@ -4,6 +4,7 @@ cd "$(dirname "$0")/.."
 build="$PWD/.build"
 mkdir -p "$build/csharp"
 export LEAN_PATH="$build"
+lean --root=src -o "$build/FunctionCore.olean" src/FunctionCore.lean
 lean --version
 dotnet --version
 lean -o "$build/Fixtures.olean" Fixtures.lean
