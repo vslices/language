@@ -1,0 +1,36 @@
+name: Lean to CSharp experiment
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  differential:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - name: Install pinned Lean
+        run: |
+          curl --fail --silent --show-error --location https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain none
+          "$HOME/.elan/bin/elan" toolchain install "$(cat lean-toolchain)"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Generate, compile, and compare
+        run: bash scripts/test.sh
+      - name: Preserve experimental evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: semantic-transpilation-evidence
+          path: |
+            .build/csharp/Generated.cs
+            .build/expected.tsv
+            .build/rejection.log
+          if-no-files-found: ignore
