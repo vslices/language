@@ -18,4 +18,17 @@ Eleven ordinary Lean type definitions cover finite, singleton-width boundary, op
 
 Only literal interval constraints are admitted; arbitrary predicates, equivalent but differently expressed bounds, named predicates, proof search, dependent functions, operations over bounded types, and cross-target representation policies remain unimplemented. The emitted wrappers address construction and representation, not general preservation of operations or all runtime identity/equality properties.
 
-Status: candidate implementation until CI verifies the experiment.
+## Observed result — 2026-12-07
+
+Verified by [CI run 47946777426](https://github.com/vslices/language/actions/runs/47946777426) at commit [10f65fe](https://github.com/vslices/language/commit/10f65fe8e9d1e9545a2194a221fe5bbe7a57532d). The workflow completed successfully, including the full regression suite for Experiment 001.
+
+- 3,487 membership/representation comparisons passed: 2,849 admitted and 638 rejected.
+- 11 negative integer boundary checks passed.
+- Four unsupported/empty type controls were rejected without producing C#.
+- The generated C#, Lean oracle outputs and rejection diagnostics are preserved in the [run artifact](https://github.com/vslices/language/actions/runs/47946777426/artifacts/16115428626).
+
+This is evidence for the specified interval fragment and target policy, not general semantic equivalence or a proof of correctness.
+
+## Next question
+
+Can the function lowering of Experiment 001 and the bounded type realization of Experiment 002 be composed, so that functions take and return native Lean bounded types while the C# realization preserves their construction constraints and intermediate arithmetic?

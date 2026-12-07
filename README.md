@@ -73,7 +73,12 @@ The relationship with existing VSIR, Tooling, Ruleset and Framework mechanisms r
 
 ## Status
 
-Experimental — the first admitted fragment has demonstrated differential correspondence (2,348 comparisons; see the [CI run](https://github.com/vslices/language/actions/runs/47946449465)). General feasibility and semantic conservation are still open. This is not a production-ready language or transpiler.
+Experimental — two fragments have demonstrated differential correspondence in the [successful combined CI run](https://github.com/vslices/language/actions/runs/47946777426) (tested commit 10f65fe):
+
+- Natural-number functions: 2,348 behavior comparisons, two API boundary checks, five negative controls.
+- Semantic intervals: 3,487 membership/representation comparisons, 11 negative integer boundary checks, four negative controls.
+
+Both experiments use ordinary Lean source and consume elaborated declarations through Expr and Environment. Neither introduces VSIR syntax. General feasibility and semantic conservation remain open; these are experimental fragments, not a production-ready language or transpiler.
 
 ## Reproduce the experiments
 
