@@ -154,9 +154,9 @@ private partial def emitExpr (domains : Domains) (known : Known) (locals : Local
     if name == ``Subtype.val || name == ``Fin.val then
       requireSame expected .nat
       let kind := if name == ``Subtype.val then ``Subtype else ``Fin
-      let prefix := if kind == ``Subtype then 2 else 1
-      if args.size != prefix + 1 then throw "unsupported projection arity"
-      let receiver := args[prefix]!
+      let paramCount := if kind == ``Subtype then 2 else 1
+      if args.size != paramCount + 1 then throw "unsupported projection arity"
+      let receiver := args[paramCount]!
       let t ← receiverType known locals receiver
       let d ← projectionDomain domains t kind
       if !matchesPrefix args d.source.getAppArgs then throw "projection type mismatch"
@@ -164,12 +164,12 @@ private partial def emitExpr (domains : Domains) (known : Known) (locals : Local
     if name == ``Subtype.mk || name == ``Fin.mk then
       let .bounded domainName := expected | throw "bounded constructor requires expected named type"
       let kind := if name == ``Subtype.mk then ``Subtype else ``Fin
-      let prefix := if kind == ``Subtype then 2 else 1
-      if args.size != prefix + 2 then throw "unsupported constructor arity"
+      let paramCount := if kind == ``Subtype then 2 else 1
+      if args.size != paramCount + 2 then throw "unsupported constructor arity"
       let d ← projectionDomain domains expected kind
       if !matchesPrefix args d.source.getAppArgs then throw "constructor type mismatch"
       -- Omit only the proof field. The generated factory checks the value.
-      let value ← emitExpr domains known locals .nat args[prefix]!
+      let value ← emitExpr domains known locals .nat args[paramCount]!
       return csType (.bounded domainName) ++ ".Create(" ++ value ++ ")"
     if let some s := known.find? (fun s => s.name == name) then
       requireSame expected s.result
